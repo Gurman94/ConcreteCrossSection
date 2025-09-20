@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Concrete Cross Section Explorer</title>
+  <style>
+    :root {
+      --primary:#D64B54;   
+      --text:#333333;      
+      --muted:#9FA3A7;     
+      --background:#F5F6FA
+      --panel-bg:#FFFFFF;
+      --yellow:#FFC107;
+      --green:#4CAF50;
+      --radius:16px;
+      --shadow-1:0 8px 24px rgba(0,0,0,.08);
+      --shadow-2:0 18px 40px rgba(0,0,0,.10);
+      --bd:1px solid rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(800px 600px at 20% 20%, rgba(214,75,84,0.15), transparent 70%),
+        radial-gradient(1000px 800px at 80% 0%, rgba(255,193,7,0.15), transparent 80%),
+        radial-gradient(1000px 800px at 30% 100%, rgba(76,175,80,0.15), transparent 80%),
+        linear-gradient(180deg, #ffffff 0%, var(--background) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      min-height:100%;
+    }
+    .wrap{max-width:1400px; margin:0 auto; padding:20px}
+
+
+    .mast{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0 8px;
+    }
+    .brand{font-weight:800; letter-spacing:.2px}
+    .pills{display:flex; gap:10px; flex-wrap:wrap}
+    .pill{background:#fff; color:var(--muted); border:var(--bd); padding:6px 10px; border-radius:999px; font-size:.85rem}
+
+
+    .hero{margin-top:10px}
+    .card{background:var(--panel-bg); border:var(--bd); border-radius:var(--radius); box-shadow:var(--shadow-1)}
+    .hero-card{display:grid; grid-template-columns:1fr; gap:24px; padding:26px}
+    .hero h2{margin:0 0 8px; font-size:clamp(26px,4vw,40px); line-height:1.1}
+    .hero p{margin:0; color:var(--muted)}
+    .callout{margin-top:14px; border:var(--bd); border-radius:12px; padding:12px 14px; background:#fafbff}
+    .callout strong{color:var(--text)}
+    .accent{color:var(--primary)}
+
+
+    .frame{background:#0e0f12; border-radius:12px; overflow:hidden; border:1px solid rgba(0,0,0,.12); box-shadow:var(--shadow-2)}
+    .titlebar{height:32px; display:flex; align-items:center; gap:8px; padding:0 10px; background:rgba(255,255,255,.08); color:#e6e6e6; font-size:.85rem}
+    .dots{display:flex; gap:6px}
+    .dot{width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.35)}
+    .frame img{display:block; width:100%; height:auto; cursor:zoom-in}
+
+
+    .features{margin-top:22px}
+    .features h3{margin:0 0 10px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .feature{padding:16px; border-radius:14px; border:var(--bd); box-shadow:var(--shadow-1)}
+    .feature h4{margin:0 0 6px; color:var(--primary)}
+    .feature p{margin:0; color:var(--muted)}
+
+
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; align-items:center; justify-content:center; visibility:hidden; opacity:0; transition:opacity .3s ease; z-index:1000}
+    .lightbox img{max-width:92%; max-height:92%; border-radius:12px}
+    .lightbox.show{visibility:visible; opacity:1}
+
+    @media (max-width:980px){ .hero-card{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} }
+    @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mast">
+      <div class="brand">Concrete Cross Section Explorer</div>
+      <div class="pills">
+        <span class="pill">Status: temporarily paused</span>
+        <span class="pill">by Gurman Singh</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="card hero-card">
+        <div>
+          <h2>The website is temporarily offline <span class="accent">to cut costs</span></h2>
+          <p>Operating costs for continuous compute and hosting grew faster than expected. I am optimizing the solver pipeline and will be back once the run cost is sustainable.</p>
+          <div class="callout"><strong>What this means</strong> - the web app is unavailable for now. Your interest helps me prioritize a lean relaunch with the same engineering clarity you saw in early builds.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screenshots" style="margin-top:30px">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+        <img src="pic1.png" alt="Shape drawer screenshot" style="width:100%; border-radius:12px; border:var(--bd); box-shadow:var(--shadow-1); cursor:zoom-in" />
+        <img src="pic2.png" alt="Section explorer screenshot" style="width:100%; border-radius:12px; border:var(--bd); box-shadow:var(--shadow-1); cursor:zoom-in" />
+      </div>
+    </section>
+
+    <section class="features">
+      <h3>Key Features</h3>
+      <div class="grid">
+        <div class="card feature">
+          <h4>Any shape solver</h4>
+          <p>Solve rectangular, trapezoidal, stepped or fully custom cross sections that you draw on the canvas. Force balance and Mn are computed from the exact shaded compression region.</p>
+        </div>
+        <div class="card feature">
+          <h4>Custom rebar layers</h4>
+          <p>Use CSA bar sizes, bundles and side cover, or define your own bar areas. Multiple layers with precise depth from top are supported.</p>
+        </div>
+        <div class="card feature">
+          <h4>CSA compliant analysis</h4>
+          <p>Uses CSA A23.3 parameters α1 and β1 with an iterative equilibrium search for accuracy in a and c.</p>
+        </div>
+        <div class="card feature">
+          <h4>Interactive visuals</h4>
+          <p>Live compression block shading, lever arm display and per layer force readouts keep the flow transparent while you edit.</p>
+        </div>
+        <div class="card feature">
+          <h4>Clean exports</h4>
+          <p>Export PNG snapshots that are ready for reports, teaching and quick reviews.</p>
+        </div>
+        <div class="card feature">
+          <h4>Compact UI</h4>
+          <p>Focused inputs and tidy panels with your red and gray theme keep everything readable without clutter.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox"><img src="" alt="Expanded view" /></div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    document.querySelectorAll('.screenshots img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('show');
+      });
+    });
+    lightbox.addEventListener('click', () => { lightbox.classList.remove('show'); lightboxImg.src=''; });
+  </script>
+</body>
+</html>
